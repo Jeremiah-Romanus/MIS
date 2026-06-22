@@ -4,7 +4,10 @@
 <div class="container-fluid px-3 px-lg-4 py-4 dashboard-page">
     <section class="dashboard-panel inventory-user-panel mb-4">
         <div class="inventory-user-panel__identity">
-            @php($displayName = $currentUser?->full_name ?? $currentUser?->name ?? 'User')
+            @php
+                $displayName = $currentUser?->full_name ?? $currentUser?->name ?? 'User';
+                $hideSensitive = in_array($currentUser?->role ?? null, ['pharmacist', 'procurement']);
+            @endphp
             <div class="inventory-user-panel__avatar dynamic-avatar" aria-label="{{ $displayName }}">
                 {{ str($displayName)->substr(0, 2)->upper() }}
             </div>
@@ -15,7 +18,9 @@
                     <span class="badge inventory-badge text-bg-primary">
                         <i class="bi bi-person-badge me-1"></i> {{ $roleLabel }}
                     </span>
-                    <span class="text-muted">{{ $currentUser?->email }}</span>
+                    @if (!($hideSensitive ?? false))
+                        <span class="text-muted">{{ $currentUser?->email }}</span>
+                    @endif
                 </div>
             </div>
         </div>
@@ -23,9 +28,11 @@
             <span class="badge inventory-badge text-bg-success">
                 <i class="bi bi-shield-check me-1"></i> {{ ucfirst($currentUser?->status ?? 'active') }}
             </span>
-            <span class="text-muted small">
-                Last login: {{ $currentUser?->last_login_at?->format('M d, Y h:i A') ?? 'First session' }}
-            </span>
+            @if (!($hideSensitive ?? false))
+                <span class="text-muted small">
+                    Last login: {{ $currentUser?->last_login_at?->format('M d, Y h:i A') ?? 'First session' }}
+                </span>
+            @endif
         </div>
     </section>
 
@@ -124,8 +131,8 @@
         </div>
     </div>
 
-    <?php if (($currentUser?->role ?? null) === 'pharmacist') : ?>
-        <?php
+    @if (($currentUser?->role ?? null) === 'pharmacist')
+        @php
             $requestStatusLabels = [
                 'pending' => 'Pending',
                 'approved' => 'Accepted',
@@ -138,7 +145,7 @@
                 'fulfilled' => 'secondary',
                 default => 'warning',
             };
-        ?>
+        @endphp
         <section class="dashboard-panel mb-4">
             <div class="dashboard-panel__header">
                 <div>
@@ -274,20 +281,17 @@
                                 <h4 class="hospital-report-document__title">Medicine Usage Report Generation Form</h4>
                             </div>
                         </div>
-
                         <div class="hospital-report-document__meta mb-4">
                             <span>Document Type: Pharmacy Usage Report</span>
                             <span>Date: {{ now()->format('d/m/Y') }}</span>
                             <span>Prepared By: {{ auth()->user()?->full_name ?? auth()->user()?->name }}</span>
                         </div>
-
                         <div class="inventory-toolbar mb-3">
                             <div>
                                 <h4 class="dashboard-activity-title mb-1">Usage Reports</h4>
                                 <div class="text-muted small">Generate medicine usage report by month or custom date range.</div>
                             </div>
                         </div>
-
                         <form method="GET" action="{{ route('dashboard.reports.index') }}" class="inventory-report-generator mb-3">
                             <div>
                                 <label class="form-label">Month</label>
@@ -376,10 +380,11 @@
                 </form>
             </div>
         </div>
-    <?php endif; ?>
+    @endif
 
     @if($showOperationalPanels)
     <div class="row g-3 g-xl-4">
+
         <div class="col-12">
             <section class="dashboard-panel h-100">
                 <div class="dashboard-panel__header">
@@ -411,7 +416,9 @@
                     </a>
                 </div>
                 <div class="table-responsive">
-                    @php($showRecentRequester = ($currentUser?->role ?? null) !== 'procurement')
+                    @php
+                        $showRecentRequester = ($currentUser?->role ?? null) !== 'procurement';
+                    @endphp
                     <table class="table inventory-table mb-0">
                         <thead>
                             <tr>
