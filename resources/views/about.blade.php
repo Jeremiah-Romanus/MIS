@@ -1,129 +1,103 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
-@section('title', 'About HighGuy_37 Starter Kit')
+@section('title', 'System Overview')
 
 @push('critical-head')
-    <link rel="stylesheet" href="{{ asset('css/about.css') }}">
+    <style>
+        .overview-page {
+            padding: 5rem 0;
+            background: #f8fafc;
+        }
+
+        .overview-hero {
+            padding: 2rem;
+            border: 1px solid var(--color-primary-200);
+            border-radius: 8px;
+            background: #ffffff;
+        }
+
+        .overview-logo {
+            width: 96px;
+            height: 96px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .overview-title {
+            max-width: 760px;
+            margin: 0;
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            line-height: 1.05;
+            color: #0f172a;
+        }
+
+        .overview-copy {
+            max-width: 720px;
+            margin-top: 1rem;
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .overview-card {
+            height: 100%;
+            padding: 1.25rem;
+            border: 1px solid var(--color-primary-200);
+            border-radius: 8px;
+            background: #ffffff;
+        }
+
+        .overview-card i {
+            color: var(--color-primary-600);
+            font-size: 1.5rem;
+        }
+
+        .overview-card h3 {
+            margin: 0.8rem 0 0.35rem;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .overview-card p {
+            margin: 0;
+            color: #64748b;
+            line-height: 1.65;
+        }
+    </style>
 @endpush
 
 @section('content')
-    <section class="about-page">
+    <section class="overview-page">
         <div class="container">
-            <div class="row g-4 align-items-stretch mb-4">
-                <div class="col-lg-7">
-                    <div class="about-hero-card h-100">
-                        <span class="about-kicker"><i class="bi bi-stars"></i> About HighGuy_37</span>
-                        <h1 class="about-title">A practical Laravel starter kit for modern student and team projects.</h1>
-                        <p class="about-copy">
-                            HighGuy_37 Starter Kit is designed to help developers launch faster with a clean foundation, ready authentication, and a
-                            dashboard structure that follows real-world project patterns.
-                        </p>
-                        <ul class="about-list">
-                            <li><i class="bi bi-check-circle-fill"></i><span>Production-friendly structure with readable Blade views and reusable layouts.</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i><span>Authentication flows prepared for quick onboarding and secure access.</span></li>
-                            <li><i class="bi bi-check-circle-fill"></i><span>A maintainable base for adding features, APIs, and domain-specific modules.</span></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-lg-5">
-                    <div class="about-stat-grid">
-                        <div class="about-stat-card">
-                            <i class="bi bi-layers"></i>
-                            <strong>Laravel 12</strong>
-                            <span>Modern framework baseline</span>
-                        </div>
-                        <div class="about-stat-card">
-                            <i class="bi bi-bootstrap-fill"></i>
-                            <strong>Bootstrap 5</strong>
-                            <span>Responsive UI foundation</span>
-                        </div>
-                        <div class="about-stat-card">
-                            <i class="bi bi-shield-check"></i>
-                            <strong>Auth Ready</strong>
-                            <span>Login and recovery flow included</span>
-                        </div>
-                        <div class="about-stat-card">
-                            <i class="bi bi-lightning-charge"></i>
-                            <strong>Clean DX</strong>
-                            <span>Simple structure for easy extension</span>
-                        </div>
-                        <div class="about-stat-card">
-                            <i class="bi bi-grid-1x2"></i>
-                            <strong>Starter Dashboard</strong>
-                            <span>Ready admin layout with sidebar and core pages</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-                <h2 class="about-section-title mb-0">What makes it professional</h2>
-                <a href="{{ route('home') }}" class="btn btn-outline-primary px-4">
-                    <i class="bi bi-arrow-left me-1"></i>Back to Home
-                </a>
+            <div class="overview-hero mb-4">
+                <img src="{{ asset('images/NIT_logoBg.png') }}" alt="NIT Medical Management System logo" class="overview-logo">
+                <h1 class="overview-title">Built for NIT Health Centre medicine operations.</h1>
+                <p class="overview-copy">
+                    The system helps the Pharmacist and Procurement Officer monitor medicine stock, process requests,
+                    manage distribution, and review inventory reports.
+                </p>
             </div>
 
             <div class="row g-3">
                 <div class="col-md-4">
-                    <article class="about-value-card">
-                        <span class="about-value-icon"><i class="bi bi-diagram-3"></i></span>
-                        <h3>Structured Architecture</h3>
-                        <p>Routes, layouts, controllers, and dashboard modules are organized for clarity and scale.</p>
+                    <article class="overview-card">
+                        <i class="bi bi-capsule-pill"></i>
+                        <h3>Medicine Stock</h3>
+                        <p>Track active, low-stock, expired, and near-expiry medicines.</p>
                     </article>
                 </div>
                 <div class="col-md-4">
-                    <article class="about-value-card">
-                        <span class="about-value-icon"><i class="bi bi-shield-lock"></i></span>
-                        <h3>Security First</h3>
-                        <p>Authentication scaffolding and secure defaults help you build safer applications from day one.</p>
+                    <article class="overview-card">
+                        <i class="bi bi-send-check"></i>
+                        <h3>Requests</h3>
+                        <p>The Pharmacist submits medicine requests for Procurement Officer review.</p>
                     </article>
                 </div>
                 <div class="col-md-4">
-                    <article class="about-value-card">
-                        <span class="about-value-icon"><i class="bi bi-lightning-charge"></i></span>
-                        <h3>Fast Delivery</h3>
-                        <p>Spend less time setting up boilerplate and more time building features that matter.</p>
-                    </article>
-                </div>
-            </div>
-
-            <div class="row g-3 mt-1 align-items-stretch">
-                <div class="col-lg-7">
-                    <article class="about-stack-card">
-                        <h2 class="about-section-title">Languages & Technologies</h2>
-                        <div class="about-stack-grid">
-                            <div class="about-stack-item"><i class="bi bi-filetype-php"></i><span>PHP</span></div>
-                            <div class="about-stack-item"><i class="bi bi-bootstrap-fill"></i><span>Bootstrap</span></div>
-                            <div class="about-stack-item"><i class="bi bi-filetype-js"></i><span>JavaScript</span></div>
-                            <div class="about-stack-item"><i class="bi bi-database-fill"></i><span>MySQL</span></div>
-                            <div class="about-stack-item"><i class="bi bi-layers-fill"></i><span>Blade</span></div>
-                        </div>
-                    </article>
-                </div>
-                <div class="col-lg-5">
-                    <article class="about-developer-card">
-                        <h2 class="about-section-title">About the Developer</h2>
-                        <p>
-                            Built by Hagai Ngobey, a developer focused on practical problem-solving and clean, scalable architecture. This starter
-                            kit is designed to simplify Laravel development by providing a structured, readable, and production-ready foundation
-                            that helps students and teams ship applications faster.
-                        </p>
-                        <p>
-                            Maintained with a strong emphasis on clarity, consistent UI, and developer experience, it promotes best practices while
-                            remaining easy to understand, extend, and adapt to real-world use cases.
-                        </p>
-                        <p>
-                            Explore more projects and contributions:
-                            <a href="https://github.com/harryhagai" target="_blank" rel="noopener noreferrer">
-                                <i class="bi bi-github"></i> GitHub
-                            </a>
-                        </p>
-                        <div class="about-developer-meta">
-                            <span>Laravel</span>
-                            <span>UI/UX</span>
-                            <span>Clean Code</span>
-                            <span>Mentorship</span>
-                        </div>
+                    <article class="overview-card">
+                        <i class="bi bi-truck"></i>
+                        <h3>Distribution</h3>
+                        <p>Approved requests are fulfilled and reflected in stock balances.</p>
                     </article>
                 </div>
             </div>

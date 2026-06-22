@@ -178,7 +178,7 @@
         justify-content: space-between;
         gap: 1.25rem;
         min-height: 100%;
-        background: linear-gradient(180deg, rgba(var(--color-primary-500-rgb), 0.08) 0%, var(--color-white) 100%);
+        background: var(--primary-subtle);
     }
 
     .profile-summary-top {
@@ -195,7 +195,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, var(--color-primary-600), var(--color-primary-700));
+        background: var(--primary-color);
         border: 2px solid rgba(255, 255, 255, 0.92);
         color: var(--color-white);
         box-shadow: 0 10px 24px rgba(var(--color-dark-900-rgb), 0.22);

@@ -37,12 +37,25 @@ class LoginController extends Controller
         $request->session()->regenerate();
 
         $user = $request->user();
+
+        if (($user?->status ?? 'active') !== 'active') {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            throw ValidationException::withMessages([
+                'email' => 'This account is inactive. Contact the system administrator.',
+            ]);
+        }
+
         $user?->forceFill([
             'last_login_at' => now(),
         ])->save();
 
+        $displayName = $request->user()->full_name ?? $request->user()->name ?? 'User';
+
         return redirect()->intended(route('dashboard.index'))
-            ->with('success', 'Welcome back, '.$request->user()->full_name.'.');
+            ->with('success', 'Welcome back, '.$displayName.'.');
     }
 
     public function logout(Request $request): RedirectResponse

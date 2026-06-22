@@ -7,8 +7,8 @@
     --auth-accent: var(--color-primary-400, #60a5fa);
     --auth-primary-soft: var(--color-primary-50, #eff6ff);
     --auth-primary-soft-alt: #dbeafe;
-    --auth-text: #102f45;
-    --auth-muted: var(--color-slate-500, #64748b);
+    --auth-text: var(--system-text-color, #102f45);
+    --auth-muted: var(--system-muted-text-color, #64748b);
     --auth-border: rgba(var(--color-primary-500-rgb, 59, 130, 246), 0.16);
     --auth-surface: rgba(255, 255, 255, 0.92);
     --auth-shadow: 0 24px 60px rgba(var(--color-primary-600-rgb, 37, 99, 235), 0.14);
@@ -18,10 +18,7 @@
     position: relative;
     min-height: 100vh;
     margin: 0;
-    background:
-        radial-gradient(circle at 12% 18%, rgba(96, 165, 250, 0.24), transparent 22%),
-        radial-gradient(circle at 88% 24%, rgba(59, 130, 246, 0.16), transparent 18%),
-        linear-gradient(135deg, #f9feff 0%, #eefaff 45%, #ffffff 100%);
+    background: var(--auth-primary-soft);
     color: var(--auth-text);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -33,7 +30,7 @@
     content: "";
     position: fixed;
     inset: 0;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+    background: rgba(255, 255, 255, 0.55);
     z-index: 0;
     pointer-events: none;
 }
@@ -41,9 +38,7 @@
 .auth-pattern {
     position: fixed;
     inset: 0;
-    background-image:
-        radial-gradient(circle at 10px 10px, rgba(59, 130, 246, 0.08) 1.2px, transparent 0),
-        radial-gradient(circle at 30px 28px, rgba(96, 165, 250, 0.08) 1px, transparent 0);
+    background-image: none;
     background-size: 42px 42px, 58px 58px;
     opacity: 0.45;
     z-index: 0;
@@ -60,7 +55,7 @@
 .auth-bubble {
     position: absolute;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), rgba(94, 196, 238, 0.2) 55%, rgba(94, 196, 238, 0.08) 100%);
+    background: rgba(var(--color-primary-500-rgb), 0.08);
     filter: blur(1px);
     opacity: 0.55;
     animation: authFloatBubble 14s ease-in-out infinite;
@@ -125,7 +120,7 @@
 }
 
 .auth-error-panel-soft {
-    background: linear-gradient(180deg, var(--auth-primary-soft) 0%, var(--auth-primary-soft-alt) 100%);
+    background: var(--auth-primary-soft);
 }
 
 .auth-error-panel-main {
@@ -297,7 +292,7 @@
 .auth-login-brand-panel {
     position: relative;
     padding: clamp(2rem, 4vw, 3.2rem);
-    background: linear-gradient(180deg, var(--auth-primary-soft) 0%, var(--auth-primary-soft-alt) 100%);
+    background: var(--auth-primary-soft);
     color: var(--auth-primary-dark);
     display: flex;
     flex-direction: column;
@@ -307,7 +302,7 @@
 }
 
 .auth-login-shell:hover .auth-login-brand-panel {
-    background: linear-gradient(180deg, #f8fdff 0%, var(--auth-primary-soft-alt) 100%);
+    background: var(--auth-primary-soft-alt);
 }
 
 .auth-login-brand {
@@ -826,9 +821,7 @@
 
 .auth-form-panel {
     padding: clamp(1.6rem, 4vw, 3rem);
-    background:
-        radial-gradient(circle at top right, rgba(16, 152, 212, 0.08), transparent 24%),
-        linear-gradient(180deg, #ffffff 0%, #f7fcff 100%);
+    background: #ffffff;
 }
 
 .auth-form-topbar {
@@ -1099,8 +1092,8 @@
 }
 
 .btn-brand {
-    color: #ffffff;
-    background: linear-gradient(135deg, var(--auth-primary) 0%, var(--auth-primary-dark) 100%);
+    color: var(--auth-text);
+    background: var(--auth-primary);
     box-shadow: 0 16px 28px rgba(13, 111, 155, 0.22);
 }
 
@@ -1552,7 +1545,7 @@
 
 .auth-login-brand strong,
 .auth-login-brand small {
-    color: #eef3fb;
+    color: var(--auth-text);
 }
 
 .auth-login-brand strong {
@@ -1569,7 +1562,7 @@
     padding: 0.4rem 0.75rem;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(59, 130, 246, 0.18);
-    color: #f8fafc;
+    color: var(--auth-text);
     font-size: 0.7rem;
     font-weight: 600;
     text-transform: none;
@@ -1589,14 +1582,14 @@
 .auth-login-copy h1 {
     max-width: 360px;
     margin: 0;
-    color: #ffffff;
+    color: var(--auth-text);
     font-size: clamp(2rem, 3vw, 3rem);
     line-height: 1.08;
     font-weight: 800;
 }
 
 .auth-login-copy p {
-    color: rgba(255, 255, 255, 0.94);
+    color: var(--auth-muted);
 }
 
 .auth-login-guide {
@@ -1605,7 +1598,7 @@
 }
 
 .auth-login-guide h3 {
-    color: #ffffff;
+    color: var(--auth-text);
 }
 
 .auth-login-guide ul {
@@ -1617,7 +1610,7 @@
     position: relative;
     padding-left: 1rem;
     margin-bottom: 0.7rem;
-    color: rgba(255, 255, 255, 0.95);
+    color: var(--auth-muted);
     font-size: 0.93rem;
     line-height: 1.55;
 }
@@ -1630,7 +1623,7 @@
     width: 6px;
     height: 6px;
     border-radius: 999px;
-    background: #ffffff;
+    background: var(--primary-color);
 }
 
 .auth-login-form-panel {
@@ -1651,12 +1644,12 @@
 .auth-login-title {
     gap: 0.55rem;
     font-size: 2rem;
-    color: var(--color-primary-600, #2563eb);
+    color: var(--auth-text);
 }
 
 .auth-login-title i {
     font-size: 1rem;
-    color: var(--color-primary-500, #3b82f6);
+    color: var(--primary-color);
 }
 
 .auth-login-subtitle {
@@ -1676,7 +1669,7 @@
 }
 
 .auth-input-group label {
-    color: var(--color-primary-700, #1d4ed8);
+    color: var(--auth-text);
     font-size: 0.82rem;
     font-weight: 700;
 }
@@ -1696,7 +1689,7 @@
 
 .auth-login-input input {
     padding: 0.95rem 1.15rem;
-    color: #1e3a8a;
+    color: var(--auth-text);
     font-size: 0.9rem;
 }
 
@@ -1720,7 +1713,7 @@
 .auth-input-wrap input:-webkit-autofill:hover,
 .auth-input-wrap input:-webkit-autofill:focus,
 .auth-input-wrap input:-webkit-autofill:active {
-    -webkit-text-fill-color: #1e3a8a;
+    -webkit-text-fill-color: var(--auth-text);
     -webkit-box-shadow: 0 0 0 1000px #eff6ff inset;
     box-shadow: 0 0 0 1000px #eff6ff inset;
 }
@@ -1735,6 +1728,63 @@
     color: #2563eb;
 }
 
+/* Dynamic branding overrides */
+.auth-layout-body,
+.auth-page {
+    --auth-primary: var(--primary-color);
+    --auth-primary-dark: var(--primary-hover);
+    --auth-secondary: var(--secondary-color);
+    --auth-accent: var(--color-primary-400);
+    --auth-primary-soft: var(--primary-soft);
+    --auth-primary-soft-alt: var(--primary-subtle);
+    --auth-border: rgba(var(--color-primary-500-rgb), 0.16);
+    --auth-shadow: 0 24px 60px rgba(var(--color-primary-500-rgb), 0.14);
+}
+
+.auth-login-brand strong,
+.auth-brand-copy strong,
+.auth-login-title,
+.auth-login-title i,
+.auth-link,
+.auth-login-back-link,
+.auth-password-toggle,
+.auth-input-icon {
+    color: var(--system-text-color) !important;
+}
+
+.auth-login-brand-icon,
+.auth-brand-mark img {
+    border-color: rgba(var(--color-primary-500-rgb), 0.22) !important;
+}
+
+.auth-login-brand-panel,
+.auth-brand-panel {
+    background: var(--primary-soft) !important;
+}
+
+.auth-login-form-card,
+.auth-login-guide,
+.auth-feature-card,
+.auth-step-card {
+    border-color: rgba(var(--color-primary-500-rgb), 0.16) !important;
+    box-shadow: 0 20px 48px rgba(var(--color-primary-500-rgb), 0.1) !important;
+}
+
+.auth-input-wrap:focus-within,
+.auth-login-input:focus-within {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 4px rgba(var(--color-primary-500-rgb), 0.16) !important;
+}
+
+.auth-checkbox input,
+.auth-form input[type="checkbox"] {
+    accent-color: var(--primary-color) !important;
+}
+
+.auth-rules li.is-valid {
+    color: var(--secondary-color) !important;
+}
+
 .auth-login-meta {
     gap: 0.8rem;
     margin-top: 0.1rem;
@@ -1747,13 +1797,13 @@
 }
 
 .auth-login-meta .auth-checkbox input {
-    accent-color: #3b82f6;
+    accent-color: var(--primary-color);
 }
 
 .auth-login-button {
     border-radius: 999px;
     padding: 0.95rem 1rem;
-    background: var(--color-primary-500, #3b82f6);
+    background: var(--primary-color);
     color: #ffffff;
     font-size: 0.9rem;
     font-weight: 700;
@@ -1761,7 +1811,7 @@
 
 .auth-login-button:hover,
 .auth-login-button:focus {
-    background: var(--color-primary-600, #2563eb);
+    background: var(--primary-hover);
 }
 
 .auth-login-back-link {
@@ -1773,7 +1823,7 @@
 
 .auth-login-back-link:hover,
 .auth-login-back-link:focus {
-    color: #2563eb;
+    color: var(--primary-color);
     background: transparent;
     transform: none;
 }

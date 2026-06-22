@@ -8,10 +8,10 @@
             <div class="auth-login-shell">
                 <aside class="auth-login-brand-panel">
                     <a href="{{ route('home') }}" class="auth-login-brand">
-                        <i class="bi bi-cone-striped auth-login-brand-icon" aria-hidden="true"></i>
+                        <img src="{{ asset('images/NIT_logoBg.png') }}" alt="NIT Medical Management System logo" class="auth-login-brand-icon">
                         <span>
-                            <strong>HighGuy_37 Starter Kit</strong>
-                            <small>Secure project portal</small>
+                            <strong>NIT Medical Management System</strong>
+                            <small>Secure account recovery</small>
                         </span>
                     </a>
 
@@ -43,7 +43,7 @@
                             </h2>
                         </div>
 
-                        <p class="auth-login-subtitle">Update your password below to regain secure access to your project dashboard.</p>
+                        <p class="auth-login-subtitle">Update your password below to regain secure access to the system.</p>
 
                         @include('auth.partials.feedback')
 

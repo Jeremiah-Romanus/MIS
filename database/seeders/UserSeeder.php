@@ -13,39 +13,40 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // Add Admin User
         User::updateOrCreate(
             ['email' => 'admin@highguy.test'],
             [
-                'name' => 'HighGuy Admin',
-                'full_name' => 'HighGuy Administrator',
+                'name' => 'System Administrator',
+                'full_name' => 'System Administrator',
+                'role' => 'admin',
+                'status' => 'active',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
             ]
         );
 
-        // Add Developer User
         User::updateOrCreate(
-            ['email' => 'dev@highguy.test'],
+            ['email' => 'procurement@mis.test'],
             [
-                'name' => 'Hagai Dev',
-                'full_name' => 'Lead Developer',
+                'name' => 'Procurement Officer',
+                'full_name' => 'Procurement Officer',
+                'role' => 'procurement',
+                'status' => 'active',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
             ]
         );
 
-        // Add a few more generic users for stats
-        for ($i = 1; $i <= 5; $i++) {
-            User::updateOrCreate(
-                ['email' => "user{$i}@example.test"],
-                [
-                    'name' => "Starter User {$i}",
-                    'full_name' => "Generic Starter User {$i}",
-                    'password' => Hash::make('password'),
-                    'email_verified_at' => now(),
-                ]
-            );
-        }
+        User::updateOrCreate(
+            ['email' => 'pharmacy@mis.test'],
+            [
+                'name' => 'Pharmacist',
+                'full_name' => 'Pharmacist',
+                'role' => 'pharmacist',
+                'status' => 'active',
+                'password' => Hash::make('password'),
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }

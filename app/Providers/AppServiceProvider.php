@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Models\BrandingSetting;
 use App\Observers\SensitiveActivityObserver;
 use App\Services\AuditTrailService;
 use Illuminate\Auth\Events\Failed;
@@ -13,6 +14,7 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -35,6 +37,10 @@ class AppServiceProvider extends ServiceProvider
         }
 
         Schema::defaultStringLength(191);
+
+        if (Schema::hasTable('branding_settings')) {
+            View::share('brandingSettings', BrandingSetting::current());
+        }
 
         User::observe(SensitiveActivityObserver::class);
 

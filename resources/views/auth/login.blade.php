@@ -8,22 +8,22 @@
             <div class="auth-login-shell">
                 <aside class="auth-login-brand-panel">
                     <a href="{{ route('home') }}" class="auth-login-brand">
-                        <img src="{{ asset('img/logo.png') }}" alt="Logo" class="auth-login-brand-icon" style="width: 38px; height: 38px; border-radius: 8px; margin-right: 12px;">
+                        <img src="{{ asset('images/NIT_logoBg.png') }}" alt="NIT Medical Management System logo" class="auth-login-brand-icon" style="width: 38px; height: 38px; border-radius: 8px; margin-right: 12px;">
                         <span>
-                            <strong>HighGuy_37 Starter Kit</strong>
-                            <small>Student Friendly Portal</small>
+                            <strong>NIT Medical Management System</strong>
+                            <small>Secure Health Centre Access</small>
                         </span>
                     </a>
 
                     <div class="auth-login-copy">
-                        <h1>Secure access to your project dashboard</h1>
+                        <h1>Secure access to medical inventory</h1>
                     </div>
 
                     <div class="auth-login-guide">
                         <ul>
-                            <li>Managed authentication for your web app</li>
-                            <li>Modern dashboard with ready-to-use components</li>
-                            <li>Built for speed and educational clarity</li>
+                            <li>Medicine stock monitoring</li>
+                            <li>Pharmacy request review</li>
+                            <li>Distribution and reports</li>
                         </ul>
                     </div>
 
@@ -41,7 +41,7 @@
                             </h2>
                         </div>
 
-                        <p class="auth-login-subtitle">Use your project account to access the administrative tools.</p>
+                        <p class="auth-login-subtitle">Use your authorized account to access the system.</p>
 
                         @include('auth.partials.feedback')
 

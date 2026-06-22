@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>HighGuy_37 Dashboard | HighGuy_37 Starter Kit</title>
+    <title>NIT Medical Management System | NIT Health Centre</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
@@ -13,20 +13,42 @@
     <link href="{{ asset('css/highguyHeader.css') }}" rel="stylesheet">
     <link href="{{ asset('css/highguySidebar.css') }}" rel="stylesheet">
     <link href="{{ asset('css/highguyLayout.css') }}" rel="stylesheet">
+    @include('partials.branding-theme')
     @stack('styles')
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <body data-disable-navigation-overlay="1">
     @php
+        $dashboardUserRole = Auth::user()?->role;
         $pageHeader = match (true) {
             request()->is('dashboard') || request()->routeIs('dashboard.index') => [
-                'title' => 'System Dashboard',
-                'subtitle' => 'Monitor your application performance and stats from one workspace.',
+                'title' => 'Inventory Dashboard',
+                'subtitle' => $dashboardUserRole === 'pharmacist'
+                    ? 'Review medicine stock, low stock, near-expiry, units in stock, and expired items.'
+                    : 'Track approvals, distribution, medicine usage, expiry risks, and internal requests.',
+            ],
+            request()->is('dashboard/medicines*') => [
+                'title' => 'Medicine Records',
+                'subtitle' => 'Manage batches, stock quantities, reorder levels, suppliers, and expiry dates.',
+            ],
+            request()->is('dashboard/requests*') => [
+                'title' => $dashboardUserRole === 'procurement' ? 'Approve Requests' : 'Inventory Requests',
+                'subtitle' => $dashboardUserRole === 'procurement'
+                    ? 'Review Pharmacist requests, approve valid quantities, and fulfill approved medicine movement.'
+                    : 'Coordinate pharmacy requests with Procurement Officer review and distribution.',
+            ],
+            request()->is('dashboard/distributions*') => [
+                'title' => 'Medicine Distribution',
+                'subtitle' => 'Record internal medicine movement and keep stock balances accurate.',
+            ],
+            request()->is('dashboard/reports*') => [
+                'title' => 'Inventory Reports',
+                'subtitle' => 'Review usage patterns, low stock, expired items, and high-demand medicines.',
             ],
             request()->is('dashboard/notifications*') => [
-                'title' => 'Direct Notifications',
-                'subtitle' => 'Review alerts, updates, and messages for your account.',
+                'title' => 'Notifications',
+                'subtitle' => 'Review alerts and system updates for your account.',
             ],
             request()->is('dashboard/profile*') => [
                 'title' => 'User Profile',
@@ -131,6 +153,18 @@
     <script src="{{ asset('js/highguySidebar.js') }}"></script>
     <script src="{{ asset('js/highguyButtonSpinner.js') }}"></script>
     <script src="{{ asset('js/highguyAlerts.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('[data-confirm-action]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const form = document.querySelector(button.dataset.confirmAction);
+                    if (form && confirm(button.dataset.confirmMessage || 'Are you sure?')) {
+                        form.requestSubmit();
+                    }
+                });
+            });
+        });
+    </script>
     @yield('scripts')
 
     @if (session('success') && ! View::hasSection('disable_success_swal'))
@@ -156,6 +190,20 @@
                     text: @js(session('error')),
                     showConfirmButton: true,
                     confirmButtonText: '<i class="bi bi-arrow-repeat me-1"></i> OK'
+                });
+            }
+        </script>
+    @endif
+
+    @if ($errors->any())
+        <script>
+            if (typeof showSystemAlert === 'function') {
+                showSystemAlert({
+                    theme: 'danger',
+                    title: 'Please check the form',
+                    text: @js($errors->first()),
+                    showConfirmButton: true,
+                    confirmButtonText: '<i class="bi bi-check2-circle me-1"></i> OK'
                 });
             }
         </script>

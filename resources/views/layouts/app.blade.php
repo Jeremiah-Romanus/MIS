@@ -4,12 +4,10 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@yield('title', 'HighGuy_37 Starter Kit')</title>
+    <title>@yield('title', 'NIT Medical Management System')</title>
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 
-    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
     <link href="{{ asset('css/rootcolor.css') }}" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,11 +17,11 @@
         rel="stylesheet">
 
 
-    <!-- Custom CSS -->
     <link href="{{ asset('css/highguyPublicHeader.css') }}" rel="stylesheet">
     <link href="{{ asset('css/highguyPublicFooter.css') }}" rel="stylesheet">
 
     <link href="{{ asset('css/highguyAuth.css') }}" rel="stylesheet">
+    @include('partials.branding-theme')
     @stack('critical-head')
     @stack('styles')
     <style>
@@ -75,10 +73,8 @@
 
     @include('components.footer')
 
-    <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Custom JS -->
     <script src="{{ asset('js/highguyPublicHeader.js') }}"></script>
     <script src="{{ asset('js/highguyButtonSpinner.js') }}"></script>
     @yield('scripts')

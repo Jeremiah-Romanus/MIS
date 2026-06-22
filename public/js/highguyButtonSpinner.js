@@ -113,15 +113,15 @@
             }
 
             .inline-spinner-navigation-overlay__spinner {
-                color: #1098d4;
+                color: var(--primary-color, #2563eb);
                 width: 28px;
                 height: 28px;
                 margin-right: 0;
             }
 
             .inline-spinner-button-active {
-                background-color: #0d6efd !important;
-                border-color: #0d6efd !important;
+                background-color: var(--primary-color, #2563eb) !important;
+                border-color: var(--primary-color, #2563eb) !important;
                 color: #ffffff !important;
                 box-shadow: none !important;
             }
@@ -129,8 +129,8 @@
             .inline-spinner-button-active:hover,
             .inline-spinner-button-active:focus,
             .inline-spinner-button-active:active {
-                background-color: #0b5ed7 !important;
-                border-color: #0a58ca !important;
+                background-color: var(--primary-hover, #1d4ed8) !important;
+                border-color: var(--primary-hover, #1d4ed8) !important;
                 color: #ffffff !important;
                 box-shadow: none !important;
             }

@@ -1,0 +1,406 @@
+.inventory-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.inventory-table {
+    vertical-align: middle;
+}
+
+.inventory-table tr.inventory-request-row--accepted > * {
+    background-color: rgba(25, 135, 84, 0.08);
+}
+
+.inventory-table tr.inventory-request-row--accepted > *:first-child {
+    box-shadow: inset 3px 0 0 #198754;
+}
+
+.inventory-table th {
+    color: var(--color-slate-500);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.inventory-action-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.inventory-badge {
+    border-radius: 999px;
+    font-weight: 600;
+    padding: 0.35rem 0.6rem;
+}
+
+.inventory-empty {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--color-slate-500);
+}
+
+.inventory-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.inventory-modal-grid .span-2 {
+    grid-column: span 2;
+}
+
+.inventory-report-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.inventory-report-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(var(--color-dark-800-rgb), 0.08);
+}
+
+.inventory-user-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.inventory-user-panel__identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.inventory-user-panel__avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(var(--color-primary-600-rgb), 0.18);
+    flex-shrink: 0;
+}
+
+.inventory-user-panel__name {
+    margin: 0.15rem 0 0.45rem;
+    font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--color-dark-800);
+}
+
+.inventory-user-panel__meta,
+.inventory-user-panel__status {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.inventory-user-panel__status {
+    justify-content: flex-end;
+}
+
+.inventory-role-context {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(var(--color-primary-500-rgb), 0.14);
+    border-radius: 8px;
+    background: rgba(var(--color-primary-500-rgb), 0.04);
+}
+
+.inventory-dashboard-tabs {
+    gap: 0.35rem;
+    border-bottom-color: rgba(var(--color-dark-800-rgb), 0.1);
+}
+
+.inventory-dashboard-tabs .nav-link {
+    color: var(--color-slate-600);
+    border-radius: 8px 8px 0 0;
+    font-weight: 600;
+}
+
+.inventory-dashboard-tabs .nav-link.active {
+    color: var(--color-primary-600);
+    border-color: rgba(var(--color-primary-500-rgb), 0.18) rgba(var(--color-primary-500-rgb), 0.18) #ffffff;
+}
+
+.inventory-dashboard-tab-content {
+    padding-top: 1.25rem;
+}
+
+.inventory-report-generator {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 1fr)) auto;
+    gap: 1rem;
+    align-items: end;
+    max-width: 760px;
+}
+
+.inventory-report-generator__actions {
+    display: flex;
+    align-items: end;
+}
+
+.hospital-request-document,
+.hospital-report-document {
+    position: relative;
+    overflow: hidden;
+    padding: 1.5cm;
+    font-family: "Times New Roman", Times, serif;
+    color: #111827;
+}
+
+.hospital-request-document::before,
+.hospital-report-document::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url("../images/NIT_logoBg.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: min(58%, 430px);
+    opacity: 0.06;
+    pointer-events: none;
+}
+
+.hospital-request-document > *,
+.hospital-report-document > * {
+    position: relative;
+    z-index: 1;
+}
+
+.hospital-request-document__modal-header {
+    align-items: flex-start;
+    padding: 0 0 0.85rem;
+    border-bottom: 2px solid rgba(var(--color-dark-800-rgb), 0.22);
+}
+
+.hospital-request-document .modal-body {
+    padding: 1rem 0;
+}
+
+.hospital-request-document .modal-footer {
+    padding: 1rem 0 0;
+    border-top: 1px solid rgba(var(--color-dark-800-rgb), 0.12);
+}
+
+.hospital-request-document__heading,
+.hospital-report-document__heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.hospital-request-document__logo,
+.hospital-report-document__logo {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.hospital-request-document__hospital,
+.hospital-report-document__hospital {
+    font-size: 1.35rem;
+    line-height: 1.15;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hospital-request-document__system,
+.hospital-report-document__system {
+    margin-top: 0.15rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.hospital-request-document__title,
+.hospital-report-document__title {
+    margin: 0.35rem 0 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-transform: uppercase;
+}
+
+.hospital-request-document__meta,
+.hospital-report-document__meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid rgba(var(--color-dark-800-rgb), 0.18);
+    background: rgba(255, 255, 255, 0.72);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.hospital-request-document .form-label,
+.hospital-report-document .form-label {
+    font-weight: 700;
+}
+
+.inventory-notification-item {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(var(--color-dark-800-rgb), 0.08);
+    color: var(--color-dark-800);
+}
+
+.inventory-notification-item__icon {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(var(--color-dark-800-rgb), 0.06);
+    color: var(--color-slate-600);
+}
+
+.inventory-notification-item__icon.is-unread {
+    background: rgba(var(--color-primary-500-rgb), 0.12);
+    color: var(--color-primary-600);
+}
+
+.inventory-notification-item__body {
+    min-width: 0;
+}
+
+.inventory-notification-item__note {
+    padding: 0.55rem 0.7rem;
+    border-left: 3px solid #dc3545;
+    background: rgba(220, 53, 69, 0.06);
+    color: #842029;
+    font-size: 0.86rem;
+}
+
+.inventory-notification-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.inventory-notification-detail-grid > div {
+    padding: 0.85rem;
+    border: 1px solid rgba(var(--color-dark-800-rgb), 0.1);
+    border-radius: 8px;
+    background: rgba(var(--color-dark-800-rgb), 0.02);
+}
+
+.inventory-notification-detail-grid span {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--color-slate-500);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.inventory-notification-detail-grid strong {
+    color: var(--color-dark-800);
+}
+
+@media (max-width: 768px) {
+    .inventory-user-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .inventory-user-panel__status {
+        justify-content: flex-start;
+    }
+
+    .inventory-role-context {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .inventory-report-generator {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-modal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-modal-grid .span-2 {
+        grid-column: auto;
+    }
+
+    .hospital-request-document,
+    .hospital-report-document {
+        padding: 1rem;
+    }
+
+    .hospital-request-document__heading,
+    .hospital-report-document__heading {
+        align-items: flex-start;
+    }
+
+    .hospital-request-document__logo,
+    .hospital-report-document__logo {
+        width: 56px;
+        height: 56px;
+    }
+
+    .hospital-request-document__hospital,
+    .hospital-report-document__hospital {
+        font-size: 1.05rem;
+    }
+
+    .hospital-request-document__meta,
+    .hospital-report-document__meta {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-notification-item {
+        grid-template-columns: 38px minmax(0, 1fr);
+    }
+
+    .inventory-notification-item > .badge {
+        grid-column: 2;
+        justify-self: flex-start;
+    }
+
+    .inventory-notification-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    @page {
+        margin: 1.5cm;
+    }
+
+    .hospital-request-document,
+    .hospital-report-document {
+        padding: 0;
+        box-shadow: none !important;
+    }
+
+    .hospital-request-document::before,
+    .hospital-report-document::before {
+        background-size: 420px;
+        opacity: 0.05;
+    }
+}

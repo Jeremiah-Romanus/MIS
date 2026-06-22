@@ -18,6 +18,10 @@ class RoleMiddleware
             return redirect()->route('login');
         }
 
+        if (($user->status ?? 'active') !== 'active') {
+            abort(403, 'Your account is inactive.');
+        }
+
         if (in_array((string) ($user->role ?? ''), ['admin', 'hgadmin'], true)) {
             return $next($request);
         }

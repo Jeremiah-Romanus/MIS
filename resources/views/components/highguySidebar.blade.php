@@ -1,18 +1,24 @@
 @php
-    $isAdministrationMenuOpen = request()->is('dashboard/profile*') || request()->is('dashboard/settings*');
-    $isMonitoringMenuOpen = request()->is('dashboard/notifications*');
+    $currentUser = Auth::user();
+    $role = $currentUser?->role ?? 'pharmacist';
+    $requestsLabel = $role === 'procurement' ? 'Approve Requests' : 'Requests';
+    $workspaceLabel = match ($role) {
+        'admin', 'hgadmin' => 'Administrator',
+        'procurement' => 'Procurement Officer',
+        default => 'Pharmacist',
+    };
 @endphp
 
-<aside id="sidebar" class="HighGuy_37-sidebar">
+<aside id="sidebar" class="nit-medical-sidebar">
     <div class="p-3 highguy-sidebar-inner">
         <div class="highguy-sidebar-brand mb-4">
             <div class="highguy-sidebar-logo" aria-hidden="true">
-                <img src="{{ asset('img/logo.png') }}" alt="Logo"
+                <img src="{{ asset('images/NIT_logoBg.png') }}" alt="NIT Medical Management System logo"
                     style="width: 32px; height: 32px; border-radius: 6px;">
             </div>
             <div class="highguy-sidebar-brand-text">
-                <div class="highguy-sidebar-brand-title">HighGuy_37</div>
-                <div class="highguy-sidebar-brand-subtitle">Starter Kit</div>
+                <div class="highguy-sidebar-brand-title">NIT Health</div>
+                <div class="highguy-sidebar-brand-subtitle">Medical Inventory</div>
             </div>
         </div>
         <ul class="nav flex-column">
@@ -22,23 +28,58 @@
                     <i class="bi bi-grid-fill"></i> Dashboard
                 </a>
             </li>
-
             <li class="nav-item">
-                <a href="{{ route('dashboard.notifications.index') }}"
-                    class="nav-link {{ request()->is('dashboard/notifications*') ? 'active' : '' }}">
-                    <i class="bi bi-bell-fill"></i> Notifications
+                <a href="{{ route('dashboard.medicines.index') }}"
+                    class="nav-link {{ request()->routeIs('dashboard.medicines.*') ? 'active' : '' }}">
+                    <i class="bi bi-capsule"></i> Medicines
                 </a>
             </li>
+            <li class="nav-item">
+                <a href="{{ route('dashboard.requests.index') }}"
+                    class="nav-link {{ request()->routeIs('dashboard.requests.*') ? 'active' : '' }}">
+                    <i class="bi bi-inboxes-fill"></i> {{ $requestsLabel }}
+                </a>
+            </li>
+            @if(in_array($role, ['admin', 'hgadmin', 'procurement'], true))
+                <li class="nav-item">
+                    <a href="{{ route('dashboard.distributions.index') }}"
+                        class="nav-link {{ request()->routeIs('dashboard.distributions.*') ? 'active' : '' }}">
+                        <i class="bi bi-truck"></i> Distribution
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ route('dashboard.reports.index') }}"
+                        class="nav-link {{ request()->routeIs('dashboard.reports.*') ? 'active' : '' }}">
+                        <i class="bi bi-bar-chart-fill"></i> Reports
+                    </a>
+                </li>
+            @elseif($role === 'pharmacist')
+                <li class="nav-item">
+                    <a href="{{ route('dashboard.reports.index') }}"
+                        class="nav-link {{ request()->routeIs('dashboard.reports.*') ? 'active' : '' }}">
+                        <i class="bi bi-bar-chart-fill"></i> Reports
+                    </a>
+                </li>
+            @endif
+
+            @if(in_array($role, ['admin', 'hgadmin'], true))
+                <li class="nav-item">
+                    <a href="{{ route('dashboard.settings.branding.edit') }}"
+                        class="nav-link {{ request()->routeIs('dashboard.settings.branding.*') ? 'active' : '' }}">
+                        <i class="bi bi-palette-fill"></i> Branding
+                    </a>
+                </li>
+            @endif
 
 
             <div class="highguy-sidebar-footer">
-                <div class="highguy-sidebar-footer__copy">&copy; 2025 HighGuy_37 Kit</div>
+                <div class="highguy-sidebar-footer__copy">{{ $workspaceLabel }} workspace</div>
             </div>
     </div>
 </aside>
 
 <style>
-    .HighGuy_37-sidebar .nav-link {
+    .nit-medical-sidebar .nav-link {
         border-radius: 12px;
         margin-bottom: 4px;
         padding: 10px 16px;
@@ -46,12 +87,12 @@
         transition: all 0.2s ease;
     }
 
-    .HighGuy_37-sidebar .nav-link:hover {
+    .nit-medical-sidebar .nav-link:hover {
         background: rgba(var(--color-primary-500-rgb), 0.08);
         color: var(--color-primary-500);
     }
 
-    .HighGuy_37-sidebar .nav-link.active {
+    .nit-medical-sidebar .nav-link.active {
         background: var(--color-primary-500);
         color: var(--color-white);
         box-shadow: 0 8px 16px rgba(var(--color-primary-500-rgb), 0.2);

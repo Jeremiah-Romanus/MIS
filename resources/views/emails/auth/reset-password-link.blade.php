@@ -8,18 +8,18 @@
 </head>
 
 <body style="margin:0; padding:0; background:#eef8ff; font-family:Arial, Helvetica, sans-serif; color:#1d2a36;">
-    <div style="width:100%; background:linear-gradient(180deg, #f9fdff 0%, #eef8ff 100%); padding:24px 12px;">
+    <div style="width:100%; background:#f4fbff; padding:24px 12px;">
         <div
             style="max-width:580px; margin:0 auto; background:rgba(255,255,255,0.98); border:1px solid rgba(16,152,212,0.16); border-radius:24px; overflow:hidden; box-shadow:0 20px 40px rgba(13,111,155,0.12);">
             <div
-                style="padding:24px 22px 16px; background:linear-gradient(135deg, #f9feff 0%, #eefaff 45%, #ffffff 100%); border-bottom:1px solid rgba(16,152,212,0.12); text-align:center;">
+                style="padding:24px 22px 16px; background:#ffffff; border-bottom:1px solid rgba(16,152,212,0.12); text-align:center;">
                 <div
                     style="display:inline-block; padding:8px 14px; border-radius:999px; background:rgba(16,152,212,0.08); border:1px solid rgba(16,152,212,0.14); color:#0d6f9b; font-size:12px; font-weight:400; letter-spacing:0.08em; text-transform:uppercase;">
-                    RSRS Password Recovery
+                    NIT Medical Password Recovery
                 </div>
                 <h1 style="margin:16px 0 10px; font-size:28px; line-height:1.2; color:#102f45;">Reset Your Password</h1>
                 <p style="margin:0 auto; max-width:430px; font-size:15px; line-height:1.75; color:#516d80;">
-                    A request was received to reset the password for your HighGuy_37 Starter Kit account.
+                    A request was received to reset the password for your NIT Medical Management System account.
                 </p>
             </div>
 
@@ -60,9 +60,9 @@
 
             <div
                 style="padding:18px 22px 22px; border-top:1px solid rgba(16,152,212,0.12); background:#fcfeff; text-align:center;">
-                <p style="margin:0 0 6px; font-size:13px; font-weight:400; color:#102f45;">HighGuy_37 Starter Kit</p>
+                <p style="margin:0 0 6px; font-size:13px; font-weight:400; color:#102f45;">NIT Medical Management System</p>
                 <p style="margin:0; font-size:12px; line-height:1.7; color:#6b8597;">
-                    HighGuy_37 Monitoring Dashboard
+                    NIT Health Centre
                 </p>
             </div>
         </div>

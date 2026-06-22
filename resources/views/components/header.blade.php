@@ -2,11 +2,11 @@
     <div class="header-container">
         <div class="header-branding">
              <div class="header-logo">
-                <img src="{{ asset('img/logo.png') }}" alt="Logo" style="width: 38px; height: 38px; border-radius: 8px;">
+                <img src="{{ asset('images/NIT_logoBg.png') }}" alt="NIT Medical Management System logo" style="width: 38px; height: 38px; border-radius: 8px;">
             </div>
             <span class="header-name">
-                <span class="header-title">Highguy_37</span>
-                <span class="header-subtitle">Laravel Starter Kit</span>
+                <span class="header-title">NIT Medical</span>
+                <span class="header-subtitle">Management System</span>
             </span>
         </div>
 
@@ -22,7 +22,7 @@
             @endphp
             <ul>
                 <li><a href="/" class="{{ $currentPath === '' ? 'active' : '' }}"><i class="bi bi-house-door"></i> Home</a></li>
-                <li><a href="/about" class="{{ $currentPath === 'about' ? 'active' : '' }}"><i class="bi bi-info-circle"></i> About Us</a></li>
+                <li><a href="/about" class="{{ $currentPath === 'about' ? 'active' : '' }}"><i class="bi bi-info-circle"></i> Overview</a></li>
                 <li><a href="/login" class="{{ $currentPath === 'login' ? 'active' : '' }}"><i class="bi bi-person-circle"></i> Login</a></li>
             </ul>
         </nav>

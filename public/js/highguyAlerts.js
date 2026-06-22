@@ -22,7 +22,7 @@
             .academic-ui-alert {
                 padding: 1.2rem 1rem 0.8rem;
                 text-align: center;
-                background: linear-gradient(180deg, var(--academic-alert-bg-top, #f7fbff) 0%, #ffffff 100%);
+                background: var(--academic-alert-bg-top, #ffffff);
             }
 
             .academic-ui-alert__icon-wrap {
@@ -39,7 +39,7 @@
                 align-items: center;
                 justify-content: center;
                 background: var(--academic-alert-icon-bg, #edf4ff);
-                color: var(--academic-alert-accent, #0d6efd);
+                color: var(--academic-alert-accent, var(--primary-color));
                 font-size: 1.4rem;
                 border: 1px solid var(--academic-alert-icon-border, #d8e6ff);
             }
@@ -69,14 +69,14 @@
             }
 
             .academic-ui-alert-confirm {
-                border: 1px solid var(--academic-alert-accent, #0d6efd);
+                border: 1px solid var(--academic-alert-accent, var(--primary-color));
                 border-radius: 999px;
                 padding: 0.62rem 0.95rem;
                 font-weight: 500;
                 min-width: 122px;
                 margin: 0 0.25rem 0.95rem;
                 background: transparent;
-                color: var(--academic-alert-accent, #0d6efd);
+                color: var(--academic-alert-accent, var(--primary-color));
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -96,12 +96,12 @@
         const theme = options.theme || 'success';
         const themeVars = theme === 'success'
             ? {
-                accent: '#0d6efd',
-                bgTop: '#f7fbff',
-                iconBg: '#edf4ff',
-                iconBorder: '#d8e6ff',
-                kicker: '#3d6dcc',
-                title: '#173b7a',
+                accent: 'var(--primary-color, #2563eb)',
+                bgTop: 'var(--primary-soft, #eff6ff)',
+                iconBg: 'var(--primary-soft, #eff6ff)',
+                iconBorder: 'var(--color-primary-200, #bfdbfe)',
+                kicker: 'var(--primary-hover, #1d4ed8)',
+                title: 'var(--primary-hover, #1d4ed8)',
                 icon: 'bi-check2-circle',
                 kickerText: options.kicker || 'Success',
             }
